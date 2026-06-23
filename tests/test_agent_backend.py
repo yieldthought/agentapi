@@ -30,6 +30,25 @@ class AgentBackendTests(unittest.TestCase):
         self.assertIn("features.fast_mode=false", command)
         self.assertNotIn("service_tier=fast", command)
 
+    def test_async_codex_command_uses_documented_yolo_flags(self):
+        command = _build_codex_command(None, True, None)
+        exec_index = command.index("exec")
+        self.assertIn("--dangerously-bypass-approvals-and-sandbox", command)
+        self.assertLess(
+            command.index("--dangerously-bypass-approvals-and-sandbox"),
+            exec_index,
+        )
+        self.assertGreater(command.index("--json"), exec_index)
+        self.assertNotIn("--yolo", command)
+
+    def test_async_codex_command_no_yolo_uses_auto_approval_mode(self):
+        command = _build_codex_command(None, False, None)
+        exec_index = command.index("exec")
+        self.assertLess(command.index("--ask-for-approval"), exec_index)
+        self.assertIn("never", command)
+        self.assertNotIn("--sandbox", command)
+        self.assertNotIn("--full-auto", command)
+
     def test_async_codex_command_can_enable_fast_mode(self):
         command = _build_codex_command(None, True, None, fast=True)
         self.assertIn("service_tier=fast", command)

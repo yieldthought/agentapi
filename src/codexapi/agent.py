@@ -67,7 +67,7 @@ def agent(
     Args:
         prompt: The user prompt to send to the agent backend.
         cwd: Optional working directory for the agent session.
-        yolo: Whether to pass --yolo to the agent backend.
+        yolo: Whether to use the backend's most permissive unattended mode.
         flags: Additional raw CLI flags to pass to the agent backend.
         include_thinking: When true, return all agent messages joined together.
         backend: Agent backend to use ("codex" or "cursor").
@@ -131,7 +131,7 @@ class Agent:
 
         Args:
             cwd: Optional working directory for the agent session.
-            yolo: Whether to pass --yolo to the agent backend.
+            yolo: Whether to use the backend's most permissive unattended mode.
             thread_id: Optional thread/session id to resume from the first call.
             flags: Additional raw CLI flags to pass to the agent backend.
             welfare: When true, append welfare stop instructions to each prompt
@@ -235,18 +235,13 @@ def _run_codex(
     thinking=None,
 ):
     """Invoke the Codex CLI and return the message plus thread id (if any)."""
-    command = [
-        _CODEX_BIN,
+    command = [_CODEX_BIN] + _codex_automation_flags(yolo) + [
         "exec",
         "--json",
         "--color",
         "never",
         "--skip-git-repo-check",
     ]
-    if yolo:
-        command.append("--yolo")
-    else:
-        command.append("--full-auto")
     command.extend(_codex_fast_config(fast))
     command.extend(_agent_config_flag_parts("codex", model, thinking))
     if flags:
@@ -274,6 +269,13 @@ def _run_codex(
         raise RuntimeError(msg)
 
     return _parse_jsonl(result.stdout, include_thinking)
+
+
+def _codex_automation_flags(yolo):
+    """Return current Codex CLI flags for unattended operation."""
+    if yolo:
+        return ["--dangerously-bypass-approvals-and-sandbox"]
+    return ["--ask-for-approval", "never"]
 
 
 def _codex_fast_config(fast):

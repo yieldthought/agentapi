@@ -91,7 +91,7 @@ def lead(
         minutes: Check-in interval in whole minutes (>= 0).
         prompt: The original instruction prompt.
         cwd: Optional working directory for the agent session.
-        yolo: Whether to pass --yolo to the agent backend.
+        yolo: Whether to use the backend's most permissive unattended mode.
         flags: Additional raw CLI flags to pass to the agent backend.
         leadbook: Optional path to the leadbook file. Set to False to disable.
         backend: Agent backend to use ("codex" or "cursor").

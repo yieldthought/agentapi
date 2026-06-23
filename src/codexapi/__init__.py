@@ -30,4 +30,4 @@ __all__ = [
     "task_result",
     "lead",
 ]
-__version__ = "0.12.10"
+__version__ = "0.12.11"

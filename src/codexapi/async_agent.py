@@ -13,6 +13,7 @@ import uuid
 from .agent import (
     _CODEX_BIN,
     _agent_config_flag_parts,
+    _codex_automation_flags,
     _codex_fast_config,
     _cursor_command_prefix,
     _ensure_backend_available,
@@ -386,18 +387,13 @@ def _build_command(backend, cwd, yolo, flags, fast=False, model=None, thinking=N
 
 
 def _build_codex_command(cwd, yolo, flags, fast=False, model=None, thinking=None):
-    command = [
-        _CODEX_BIN,
+    command = [_CODEX_BIN] + _codex_automation_flags(yolo) + [
         "exec",
         "--json",
         "--color",
         "never",
         "--skip-git-repo-check",
     ]
-    if yolo:
-        command.append("--yolo")
-    else:
-        command.append("--full-auto")
     command.extend(_codex_fast_config(fast))
     command.extend(_agent_config_flag_parts("codex", model, thinking))
     if flags:

@@ -142,7 +142,8 @@ Resume a session and print the thread/session id to stderr:
 codexapi run --thread-id THREAD_ID --print-thread-id "Continue where we left off."
 ```
 
-Use `--no-yolo` to disable `--yolo` (Codex uses `--full-auto`).
+Use `--no-yolo` to keep unattended operation with Codex auto approvals, without
+forcing a sandbox policy.
 Use `--include-thinking` to return all agent messages joined together for `codexapi run` (Codex only).
 
 Lead mode periodically checks in on a long-running agent session with the
@@ -290,7 +291,8 @@ codexapi ralph --cancel --cwd /path/to/project
 ```
 
 Science mode wraps a short task in a science prompt and runs it through the
-Ralph loop. It defaults to `--yolo` and expects progress notes in `SCIENCE.md`.
+Ralph loop. It defaults to dangerous no-sandbox automation and expects progress
+notes in `SCIENCE.md`.
 Each iteration appends the agent output to `LOGBOOK.md` and the runner extracts
 any improved figures of merit for optional notifications. You can also set
 `--max-duration` to stop after the current iteration once a time limit is hit.
@@ -330,7 +332,9 @@ items are filtered out.
 
 - `prompt` (str): prompt to send to the agent backend.
 - `cwd` (str | PathLike | None): working directory for the agent session.
-- `yolo` (bool): pass `--yolo` when true (defaults to true).
+- `yolo` (bool): use the backend's most permissive unattended mode when true
+  (defaults to true). For Codex, `False` uses auto approvals without forcing a
+  sandbox policy.
 - `flags` (str | None): extra CLI flags to pass to the agent backend.
 - `include_thinking` (bool): when true, return all agent messages joined.
 - `backend` (str | None): `codex` or `cursor` (defaults to `CODEXAPI_BACKEND` or `codex`).
@@ -345,7 +349,9 @@ the same conversation and returns only the agent's message.
 
 - `__call__(prompt) -> str`: send a prompt to the agent backend and return the message.
 - `thread_id -> str | None`: expose the underlying session id once created.
-- `yolo` (bool): pass `--yolo` when true (defaults to true).
+- `yolo` (bool): use the backend's most permissive unattended mode when true
+  (defaults to true). For Codex, `False` uses auto approvals without forcing a
+  sandbox policy.
 - `flags` (str | None): extra CLI flags to pass to the agent backend.
 - `welfare` (bool): when true, append welfare stop instructions to each prompt
   and raise `WelfareStop` if the agent outputs `MAKE IT STOP`.
@@ -428,7 +434,9 @@ Runs a task file over a list of items, updating the list file in place.
 - `task_file` (str | PathLike): YAML task file (must include `prompt`).
 - `n` (int | None): limit parallelism to N (default: run all items in parallel).
 - `cwd` (str | PathLike | None): working directory for the agent session.
-- `yolo` (bool): pass `--yolo` when true (defaults to true).
+- `yolo` (bool): use the backend's most permissive unattended mode when true
+  (defaults to true). For Codex, `False` uses auto approvals without forcing a
+  sandbox policy.
 - `flags` (str | None): extra CLI flags to pass to the agent backend.
 - `backend` (str | None): `codex` or `cursor` (defaults to `CODEXAPI_BACKEND` or `codex`).
 - `fast` (bool): enable Codex fast mode (defaults to normal mode).
@@ -450,7 +458,8 @@ Simple result object returned by `foreach()`.
   `fast=True` / `--fast` also passes `service_tier=fast` and `features.fast_mode=true`.
 - Cursor backend uses `cursor agent --print --output-format json --trust` and parses the JSON result.
 - `include_thinking=True` only affects Codex; Cursor returns a single result string.
-- Passes `--yolo` by default (Codex uses `--full-auto` when disabled).
+- Uses dangerous no-sandbox automation by default. For Codex, `yolo=False`
+  uses auto approvals without forcing a sandbox policy.
 - Raises `RuntimeError` if the backend exits non-zero or returns no agent message.
 
 ## Configuration

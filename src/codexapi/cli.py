@@ -1439,7 +1439,8 @@ def main(argv=None):
     science_help = (
         "Science mode (science command):\n"
         "  Wraps your short task in a science prompt and runs it via the Ralph loop.\n"
-        "  Default uses --yolo. Use --no-yolo to disable it.\n"
+        "  Default uses dangerous no-sandbox automation. "
+        "Use --no-yolo for auto approvals without forcing sandbox policy.\n"
         "  Optional --max-duration stops before starting the next iteration once\n"
         "  the duration limit is reached (e.g. 90m, 2h, 45s; default unit is minutes).\n"
     )
@@ -1479,7 +1480,7 @@ def main(argv=None):
         "--no-yolo",
         action="store_false",
         dest="yolo",
-        help="Disable --yolo (Codex uses --full-auto).",
+        help="Use auto approvals instead of dangerous no-sandbox automation.",
     )
     run_parser.add_argument(
         "--flags",
@@ -1535,7 +1536,7 @@ def main(argv=None):
         "--no-yolo",
         action="store_false",
         dest="yolo",
-        help="Disable --yolo (Codex uses --full-auto).",
+        help="Use auto approvals instead of dangerous no-sandbox automation.",
     )
     lead_parser.add_argument(
         "--flags",
@@ -1604,7 +1605,7 @@ def main(argv=None):
         "--no-yolo",
         action="store_false",
         dest="yolo",
-        help="Disable --yolo (Codex uses --full-auto).",
+        help="Use auto approvals instead of dangerous no-sandbox automation.",
     )
     agent_start.add_argument(
         "--flags",
@@ -1837,7 +1838,7 @@ def main(argv=None):
         "--no-yolo",
         action="store_false",
         dest="yolo",
-        help="Disable --yolo (Codex uses --full-auto).",
+        help="Use auto approvals instead of dangerous no-sandbox automation.",
     )
     task_parser.add_argument(
         "--flags",
@@ -1911,7 +1912,7 @@ def main(argv=None):
         "--no-yolo",
         action="store_false",
         dest="yolo",
-        help="Disable --yolo (Codex uses --full-auto).",
+        help="Use auto approvals instead of dangerous no-sandbox automation.",
     )
     ralph_parser.add_argument(
         "--flags",
@@ -1982,7 +1983,7 @@ def main(argv=None):
         "--no-yolo",
         action="store_false",
         dest="yolo",
-        help="Disable --yolo (Codex uses --full-auto).",
+        help="Use auto approvals instead of dangerous no-sandbox automation.",
     )
     science_parser.add_argument(
         "--flags",
@@ -2033,7 +2034,7 @@ def main(argv=None):
         "--no-yolo",
         action="store_false",
         dest="yolo",
-        help="Disable --yolo (Codex uses --full-auto).",
+        help="Use auto approvals instead of dangerous no-sandbox automation.",
     )
     foreach_parser.add_argument(
         "--flags",

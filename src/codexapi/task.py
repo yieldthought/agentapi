@@ -275,7 +275,7 @@ def task(
             a string check prompt. The string "None" skips verification.
         max_iterations: Maximum number of task iterations (0 means unlimited).
         cwd: Optional working directory for the agent session.
-        yolo: Whether to pass --yolo to the agent backend.
+        yolo: Whether to use the backend's most permissive unattended mode.
         flags: Additional raw CLI flags to pass to the agent backend.
         progress: Whether to show a tqdm progress bar with status updates.
         set_up: Optional setup prompt to run before the task.
